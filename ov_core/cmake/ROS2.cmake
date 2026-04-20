@@ -61,6 +61,7 @@ install(DIRECTORY src/
 )
 ament_export_include_directories(include)
 ament_export_libraries(ov_core_lib)
+ament_export_dependencies(OpenCV)
 
 ##################################################
 # Make binary files!
