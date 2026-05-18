@@ -7,10 +7,13 @@ find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(ov_core REQUIRED)
 find_package(Boost REQUIRED COMPONENTS filesystem system)
+find_package(OpenCV REQUIRED PATHS /usr/lib/x86_64-linux-gnu/cmake/opencv4)
 
 add_definitions(-DROS2)
 
 option(ENABLE_ROS "Enable or disable building with ROS" ON)
+
+include_directories(${OpenCV_INCLUDE_DIRS})
 
 include_directories(
     src
@@ -30,7 +33,7 @@ list(APPEND LIBRARY_SOURCES
 add_library(ov_eval_lib SHARED ${LIBRARY_SOURCES})
 target_compile_definitions(ov_eval_lib PUBLIC ROS2)
 ament_target_dependencies(ov_eval_lib rclcpp ov_core geometry_msgs nav_msgs)
-target_link_libraries(ov_eval_lib ${Boost_LIBRARIES})
+target_link_libraries(ov_eval_lib ${Boost_LIBRARIES} ${OpenCV_LIBS} ${thirdparty_libraries})
 
 install(TARGETS ov_eval_lib
     ARCHIVE DESTINATION lib
@@ -47,7 +50,7 @@ macro(ov_add_executable name source)
     add_executable(${name} ${source})
     target_compile_definitions(${name} PRIVATE ROS2)
     ament_target_dependencies(${name} rclcpp ov_core geometry_msgs nav_msgs)
-    target_link_libraries(${name} ov_eval_lib)
+    target_link_libraries(${name} ov_eval_lib ${thirdparty_libraries})
     install(TARGETS ${name} DESTINATION lib/${PROJECT_NAME})
 endmacro()
 
